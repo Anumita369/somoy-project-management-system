@@ -1,0 +1,38 @@
+FROM leantime/leantime:latest
+
+COPY somoy-entry.blade.php /var/www/html/app/Views/Templates/layouts/entry.blade.php
+COPY somoy-login.blade.php /var/www/html/app/Domain/Auth/Templates/login.blade.php
+COPY somoy-register.php /var/www/html/app/Domain/Auth/register.php
+COPY ["সময় Project Management Logo.png", "/var/www/html/public/dist/images/somoy_project_management_logo.png"]
+COPY shomoy_favicon_icon.svg /var/www/html/public/dist/images/shomoy_favicon_icon.svg
+COPY somoy-error.blade.php /var/www/html/app/Views/Templates/layouts/error.blade.php
+COPY somoy-app.blade.php /var/www/html/app/Views/Templates/layouts/app.blade.php
+COPY somoy-workflow.php /var/www/html/somoy-workflow.php
+COPY somoy-domain/ /var/www/html/app/Domain/Somoy/
+
+# Use the supplied brand in templates that use the default asset paths.
+RUN cp /var/www/html/public/dist/images/somoy_project_management_logo.png /var/www/html/public/dist/images/logo.png \
+    && cp /var/www/html/public/dist/images/somoy_project_management_logo.png /var/www/html/public/dist/images/logo_blue.png \
+    && cp /var/www/html/public/dist/images/somoy_project_management_logo.png /var/www/html/public/assets/images/somoy_project_management_logo.png \
+    && cp /var/www/html/public/dist/images/somoy_project_management_logo.png /var/www/html/public/assets/images/logo.png \
+    && cp /var/www/html/public/dist/images/somoy_project_management_logo.png /var/www/html/public/assets/images/logo_blue.png \
+    && cp /var/www/html/public/dist/images/shomoy_favicon_icon.svg /var/www/html/public/assets/images/shomoy_favicon_icon.svg \
+    && rm -f /var/www/html/public/dist/images/logo.svg \
+              /var/www/html/public/dist/images/logo_blue.svg \
+              /var/www/html/public/dist/images/shomoy_full_logo.svg \
+              /var/www/html/public/dist/images/shomoy_full_logo_transparent.png \
+              /var/www/html/public/dist/images/logo-powered-by-leantime.png \
+              /var/www/html/public/dist/images/favicon.png \
+              /var/www/html/public/dist/images/apple-touch-icon.png \
+              /var/www/html/public/assets/images/logo.svg \
+              /var/www/html/public/assets/images/logo_blue.svg \
+              /var/www/html/public/assets/images/shomoy_full_logo.svg \
+              /var/www/html/public/assets/images/shomoy_full_logo_transparent.png \
+              /var/www/html/public/assets/images/logo-powered-by-leantime.png \
+              /var/www/html/public/assets/images/favicon.png \
+              /var/www/html/public/assets/images/apple-touch-icon.png \
+    && sed -i 's#dist/images/favicon.png#dist/images/shomoy_favicon_icon.svg#g; s#dist/images/apple-touch-icon.png#dist/images/shomoy_favicon_icon.svg#g; s#name="leantime-version"#name="application-version"#g' /var/www/html/app/Views/Templates/sections/header.blade.php \
+    && sed -i 's#dist/images/logo.svg#dist/images/somoy_project_management_logo.png#g; s#dist/images/logo_blue.svg#dist/images/somoy_project_management_logo.png#g' /var/www/html/app/Views/Templates/layouts/registration.blade.php \
+    && find /var/www/html/app/Language -type f -name '*.ini' -exec sed -i 's/Leantime/সময়/g; s/LEANTIME/সময়/g' {} + \
+    && sed -i 's#logo-powered-by-leantime.png#somoy_project_management_logo.png#g' /var/www/html/public/dist/mix-manifest.json /var/www/html/public/mix-manifest.json \
+    && rm -rf /var/www/html/storage/framework/views/*
