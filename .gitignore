@@ -1,0 +1,9 @@
+﻿.env
+*.env
+config/configuration.php
+vendor/
+node_modules/
+storage/
+userfiles/
+*.log
+copy_env*
